@@ -1,0 +1,4 @@
+SERIAL_PORT = "/dev/serial0"
+SERIAL_BAUD = 115200
+WEB_HOST = "0.0.0.0"
+WEB_PORT = 8080

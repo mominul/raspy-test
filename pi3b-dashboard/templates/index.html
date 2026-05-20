@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P10 Display Controller</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>P10 Display Controller</h1>
+    <div class="conn-status">
+      <span class="dot offline" id="conn-dot"></span>
+      <span id="conn-text">Disconnected</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Title & Brightness -->
+    <div class="top-bar">
+      <div class="control-box">
+        <label>Marquee Title</label>
+        <div class="input-row">
+          <input type="text" id="title-input" placeholder="Enter title text" maxlength="128">
+          <button class="btn btn-primary" id="btn-title">Set</button>
+        </div>
+      </div>
+      <div class="control-box">
+        <label>Brightness</label>
+        <div class="bright-row">
+          <input type="range" id="bright-slider" min="0" max="255" value="255">
+          <span class="bright-val" id="bright-val">255</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Cards -->
+    <div class="groups">
+      <!-- GP1 -->
+      <div class="group-card" id="gp0">
+        <h2>GP1</h2>
+
+        <div class="section-label">Mark</div>
+        <div class="mark-display">
+          <button class="btn-circle btn-mark-minus">-</button>
+          <div class="mark-val">10</div>
+          <button class="btn-circle btn-mark-plus">+</button>
+        </div>
+        <div class="status-row"><span class="mark-status running">Running</span></div>
+        <div class="interval-row">
+          <input type="number" class="mark-interval-input" value="3000" min="100">
+          <button class="btn btn-mark-interval">Set Interval</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-mark-start">Start</button>
+          <button class="btn btn-stop btn-mark-stop">Stop</button>
+        </div>
+        <div class="reset-row">
+          <input type="number" class="mark-set-input" value="10" min="0" max="99">
+          <button class="btn btn-mark-reset">Reset</button>
+        </div>
+
+        <div class="section-label">Timer</div>
+        <div class="timer-val">00:00:00</div>
+        <div class="status-row"><span class="timer-status stopped">Stopped</span></div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-timer-start">Start</button>
+          <button class="btn btn-stop btn-timer-stop">Stop</button>
+          <button class="btn btn-timer-reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- GP2 -->
+      <div class="group-card" id="gp1">
+        <h2>GP2</h2>
+
+        <div class="section-label">Mark</div>
+        <div class="mark-display">
+          <button class="btn-circle btn-mark-minus">-</button>
+          <div class="mark-val">10</div>
+          <button class="btn-circle btn-mark-plus">+</button>
+        </div>
+        <div class="status-row"><span class="mark-status running">Running</span></div>
+        <div class="interval-row">
+          <input type="number" class="mark-interval-input" value="4000" min="100">
+          <button class="btn btn-mark-interval">Set Interval</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-mark-start">Start</button>
+          <button class="btn btn-stop btn-mark-stop">Stop</button>
+        </div>
+        <div class="reset-row">
+          <input type="number" class="mark-set-input" value="10" min="0" max="99">
+          <button class="btn btn-mark-reset">Reset</button>
+        </div>
+
+        <div class="section-label">Timer</div>
+        <div class="timer-val">00:00:00</div>
+        <div class="status-row"><span class="timer-status stopped">Stopped</span></div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-timer-start">Start</button>
+          <button class="btn btn-stop btn-timer-stop">Stop</button>
+          <button class="btn btn-timer-reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- GP3 -->
+      <div class="group-card" id="gp2">
+        <h2>GP3</h2>
+
+        <div class="section-label">Mark</div>
+        <div class="mark-display">
+          <button class="btn-circle btn-mark-minus">-</button>
+          <div class="mark-val">10</div>
+          <button class="btn-circle btn-mark-plus">+</button>
+        </div>
+        <div class="status-row"><span class="mark-status running">Running</span></div>
+        <div class="interval-row">
+          <input type="number" class="mark-interval-input" value="5000" min="100">
+          <button class="btn btn-mark-interval">Set Interval</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-mark-start">Start</button>
+          <button class="btn btn-stop btn-mark-stop">Stop</button>
+        </div>
+        <div class="reset-row">
+          <input type="number" class="mark-set-input" value="10" min="0" max="99">
+          <button class="btn btn-mark-reset">Reset</button>
+        </div>
+
+        <div class="section-label">Timer</div>
+        <div class="timer-val">00:00:00</div>
+        <div class="status-row"><span class="timer-status stopped">Stopped</span></div>
+        <div class="btn-row">
+          <button class="btn btn-start btn-timer-start">Start</button>
+          <button class="btn btn-stop btn-timer-stop">Stop</button>
+          <button class="btn btn-timer-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Controls -->
+    <div class="global-controls">
+      <button class="btn btn-start" id="btn-start-all">Start All Timers</button>
+      <button class="btn btn-stop" id="btn-stop-all">Stop All Timers</button>
+      <button class="btn" id="btn-reset-all">Reset All Timers</button>
+      <button class="btn btn-danger" id="btn-clear">Clear Display</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
